@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result Viewer</title>
+</head>
+<body>
+<h1>Flag Receiver</h1>
+<pre id="output">Menunggu data...</pre>
+
+<script>
+// Halaman ini menerima data yang dikirim kembali dari wonder via redirect
+
+function getParam(name) {
+  var url = new URL(window.location.href);
+  return url.searchParams.get(name);
+}
+
+var data = getParam("data");
+
+if (data) {
+  try {
+    var parsed = JSON.parse(decodeURIComponent(data));
+    document.getElementById("output").textContent = JSON.stringify(parsed, null, 2);
+    
+    // Tampilkan FLAG secara menonjol jika ada
+    if (parsed.flag) {
+      var flagDiv = document.createElement("h2");
+      flagDiv.style.color = "red";
+      flagDiv.textContent = "FLAG: " + parsed.flag;
+      document.body.insertBefore(flagDiv, document.getElementById("output"));
+    }
+  } catch(e) {
+    document.getElementById("output").textContent = "Raw: " + decodeURIComponent(data);
+  }
+} else {
+  document.getElementById("output").textContent = "Belum ada data. Tunggu bot visit.";
+}
+</script>
+</body>
+</html>
